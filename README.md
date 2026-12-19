@@ -13,6 +13,7 @@ A collection of GenAI questions and answers, organized by topic.
 | What is the difference between **skills** and **sub-agents**, and when should each be used? | [Read the answer](Questions/SkillsVsSubagents.md) |
 | What do common **AI evaluation** terms mean, and how are they used? | [Read the answer](Questions/AIEvaluationTerminologies.md) |
 | Why might an **AI agent cost more after midnight**, and can **prompt caching** explain it? | [Read the answer](Questions/WhyAIAgentCostsMoreAfterMidnight.md) |
+| How do **bi-encoders** and **cross-encoders** differ in retrieval and reranking? | [Read the answer](Questions/BiEncodersVsCrossEncoders.md) |
 
 ## Contributing
 

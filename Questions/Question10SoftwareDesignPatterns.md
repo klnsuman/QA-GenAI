@@ -4,15 +4,13 @@
 
 What are the 10 software design patterns shown in the image, how do they work, and when should they be used?
 
-## Reference Image
-
-![Infographic showing ten software design patterns: API Gateway, Service Discovery, Circuit Breaker, Retry, Event-Driven, Saga, CQRS, Event Sourcing, Bulkhead, and Strangler Fig.](images/image-DesignPattern.png)
-
 ## Answer
 
 These patterns address different architecture concerns. They are not a checklist: choose a pattern to solve a demonstrated problem, and account for its operational and maintenance costs.
 
 ### 1. API Gateway Pattern
+
+![API Gateway pattern diagram](images/design-patterns/01-api-gateway.png)
 
 An **API gateway** is a single entry point between clients and backend services. It can route requests and provide shared edge functions such as authentication, rate limiting, request shaping, and logging.
 
@@ -22,6 +20,8 @@ An **API gateway** is a single entry point between clients and backend services.
 
 ### 2. Service Discovery Pattern
 
+![Service Discovery pattern diagram](images/design-patterns/02-service-discovery.png)
+
 **Service discovery** lets services locate healthy instances dynamically rather than depending on fixed addresses. A service registry or platform may record instance addresses and health; clients or a proxy use that information to route requests.
 
 **Example:** When an Order Service needs Inventory Service, discovery returns a currently available instance instead of a hard-coded host.
@@ -29,6 +29,8 @@ An **API gateway** is a single entry point between clients and backend services.
 **Use it when:** Instances are created, removed, or moved frequently, such as in containerized or cloud environments. Health checks, stale registrations, and failure handling still need careful design.
 
 ### 3. Circuit Breaker Pattern
+
+![Circuit Breaker pattern diagram](images/design-patterns/03-circuit-breaker.png)
 
 A **circuit breaker** stops sending calls to a dependency that is repeatedly failing. Common states are **closed** (calls flow normally), **open** (calls fail fast or use a fallback), and **half-open** (a limited trial checks whether recovery has occurred).
 
@@ -38,6 +40,8 @@ A **circuit breaker** stops sending calls to a dependency that is repeatedly fai
 
 ### 4. Retry Pattern
 
+![Retry pattern diagram](images/design-patterns/04-retry.png)
+
 The **retry pattern** makes another attempt after a request fails for a likely transient reason, such as a short network interruption. Exponential backoff increases the delay between attempts; random jitter helps prevent many clients from retrying at the same time.
 
 **Example:** A service retries a temporary connection failure after increasing delays, then returns an error when its attempt or time budget is exhausted.
@@ -45,6 +49,8 @@ The **retry pattern** makes another attempt after a request fails for a likely t
 **Use it when:** The operation may succeed on a later attempt. Retry only appropriate failures, cap attempts and total elapsed time, and ensure non-idempotent operations cannot accidentally be duplicated. Retries can worsen overload, so coordinate them with timeouts and circuit breakers.
 
 ### 5. Event-Driven Pattern
+
+![Event-Driven pattern diagram](images/design-patterns/05-event-driven.png)
 
 In an **event-driven architecture**, a producer publishes an event describing something that happened, and consumers react asynchronously. A broker can buffer and distribute events to one or more consumers.
 
@@ -54,6 +60,8 @@ In an **event-driven architecture**, a producer publishes an event describing so
 
 ### 6. Saga Pattern
 
+![Saga pattern diagram](images/design-patterns/06-saga.png)
+
 A **saga** coordinates a business transaction that spans multiple services without one global database transaction. Each step commits locally. If a later step fails, the workflow may run **compensating actions** to semantically undo earlier work.
 
 **Example:** A travel booking may reserve a flight, then a hotel. If the hotel reservation fails, the saga requests cancellation of the flight reservation.
@@ -61,6 +69,8 @@ A **saga** coordinates a business transaction that spans multiple services witho
 **Use it when:** A workflow crosses service or database boundaries. Compensation is not always a literal rollback—for example, a refund is a new transaction—and can itself fail, so sagas need durable state, retries, timeouts, and a way to resolve incomplete workflows.
 
 ### 7. CQRS (Command Query Responsibility Segregation)
+
+![CQRS pattern diagram](images/design-patterns/07-cqrs.png)
 
 **CQRS** separates the model used to change data (commands) from the model used to read it (queries). In some systems, the two sides use separate data stores or read projections; in simpler implementations they may share storage while keeping responsibilities separate.
 
@@ -70,6 +80,8 @@ A **saga** coordinates a business transaction that spans multiple services witho
 
 ### 8. Event Sourcing Pattern
 
+![Event Sourcing pattern diagram](images/design-patterns/08-event-sourcing.png)
+
 With **event sourcing**, the system stores a sequence of accepted state-changing events as the source of truth. Current state is derived by replaying events, often with snapshots to speed up reconstruction.
 
 **Example:** An account's balance can be reconstructed from events such as `FundsDeposited` and `FundsWithdrawn`, rather than retaining only the latest balance.
@@ -78,6 +90,8 @@ With **event sourcing**, the system stores a sequence of accepted state-changing
 
 ### 9. Bulkhead Pattern
 
+![Bulkhead pattern diagram](images/design-patterns/09-bulkhead.png)
+
 The **bulkhead pattern** isolates resources so that overload or failure in one area does not consume all resources needed by other areas. Isolation can use separate thread or connection pools, queues, concurrency limits, or other resource boundaries.
 
 **Example:** Calls to a slow reporting service use a limited worker pool, leaving capacity for customer-facing order requests.
@@ -85,6 +99,8 @@ The **bulkhead pattern** isolates resources so that overload or failure in one a
 **Use it when:** Workloads have different criticality or one dependency could exhaust shared capacity. Set limits based on capacity planning and monitor rejected or queued work; excessive isolation can waste resources or move the bottleneck elsewhere.
 
 ### 10. Strangler Fig Pattern
+
+![Strangler Fig pattern diagram](images/design-patterns/10-strangler-fig.png)
 
 The **Strangler Fig pattern** gradually replaces a legacy system. A routing layer directs selected capabilities to new services while the remaining functionality continues to run in the old application. The old parts can be retired as replacements become safe and complete.
 

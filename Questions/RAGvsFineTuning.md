@@ -24,3 +24,11 @@ Fine-tuning should usually not be the first option. Consider it when:
 - You have a baseline and can measure whether fine-tuning improves it.
 
 Poor or narrow training data can make a model perform well on the examples it saw but poorly on new, unseen inputs.
+
+## Practice Questions
+
+1. **A company’s product catalog changes every day. Would you use RAG or fine-tuning to keep answers current, and why?**
+2. **A model has access to the right documents but regularly ignores the required response format. Which approach might help, and what would you measure?**
+3. **What are two ways a RAG system can give a wrong answer even when the language model itself is capable?**
+4. **Give an example where combining RAG and fine-tuning makes sense. What role would each approach play?**
+5. **What evidence would you gather before deciding to fine-tune a model rather than improve its prompts or retrieval pipeline?**

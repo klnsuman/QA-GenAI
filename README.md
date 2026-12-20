@@ -33,11 +33,17 @@ A collection of GenAI questions and answers, organized by topic.
 | What can a one-line prompt change break, and how should it be tested? | [Read the answer](Questions/PromptChangeRegressionTesting.md) |
 | Is 99% accuracy enough to trust a fraud model? | [Read the answer](Questions/Is99PercentFraudAccuracyGood.md) |
 
+## Harness and Patterns
+
+| Question | Answer |
+|---|---|
+| What belongs to the **model** versus the **harness** in an agent? | [Read the answer](Questions/ModelVsAgentHarness.md) |
+| What are 10 common **software design patterns**, and when should they be used? | [Read the answer](Questions/Question10SoftwareDesignPatterns.md) |
+
 ## Engineering and Operations
 
 | Question | Answer |
 |---|---|
-| What are 10 common **software design patterns**, and when should they be used? | [Read the answer](Questions/Question10SoftwareDesignPatterns.md) |
 | Why might an **AI agent cost more after midnight**, and can **prompt caching** explain it? | [Read the answer](Questions/WhyAIAgentCostsMoreAfterMidnight.md) |
 
 ## Contributing

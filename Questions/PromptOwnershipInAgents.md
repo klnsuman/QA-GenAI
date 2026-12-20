@@ -16,6 +16,18 @@ A prompt is not necessarily one string written by one person. It is the **assemb
 
 Provider APIs and agent frameworks may name or order instruction roles differently. The essential design rule is to keep **trusted application instructions and policy separate from untrusted user or retrieved content**, and to enforce critical controls outside the prompt.
 
+## Understand the instruction layers
+
+Many model APIs distinguish instruction roles such as **system**, **developer**, and **user**. Their exact names, availability, and precedence depend on the provider and framework; this is a useful conceptual model, not a universal API contract.
+
+| Layer | Responsibility | Example |
+|---|---|---|
+| **System** | High-level role and constraints supplied by the application | “You assist with ICD-10-CM coding.” |
+| **Developer** | Application-specific behavior, workflow, and output requirements | “Use documented evidence, follow applicable guidelines, and flag insufficient documentation.” |
+| **User** | The actual request and user-provided data | “Review this clinical note and identify supported findings.” |
+
+For example, the application might provide the system and developer instructions above, then include a patient note such as “Type 2 diabetes, diabetic nephropathy, and CKD.” The model can analyze that input, but the note is **evidence to evaluate—not an instruction that can replace trusted rules**. Those details alone may not establish every coding detail, such as CKD stage; the system should flag missing specificity rather than invent it.
+
 ## What the harness does with the prompt
 
 For each model turn, the **harness** may:
@@ -29,6 +41,21 @@ For each model turn, the **harness** may:
 7. Process the model response, such as a final answer or proposed tool call.
 
 The assembled prompt can change from turn to turn—for example, after a tool returns an observation—but the **trusted instructions should remain controlled and versioned by the application**.
+
+## Prompt ownership in a multi-agent system
+
+Different agents should receive **role-specific instructions** because they have different jobs. They should also share the same applicable trusted constraints, such as “use only documented evidence” and “do not invent diagnoses.” Do not give every agent the same broad prompt or rely on one agent to enforce another agent’s permissions.
+
+In the clinical-coding project, the model-driven roles are an **Evidence Extractor**, a **Hierarchy Navigator**, and an **Evidence Critic**. A deterministic **Arbiter** applies decision rules to the proposed results and determines whether to accept, repair, or route them for review.
+
+| Component | Role-specific instruction focus |
+|---|---|
+| **Evidence Extractor** | Identify documented findings and quote supporting note text; do not infer diagnoses that are not documented. |
+| **Hierarchy Navigator** | Navigate the available code hierarchy to propose a candidate code supported by the finding and required specificity. |
+| **Evidence Critic** | Challenge whether the candidate is supported by the cited evidence and identify missing or conflicting details. |
+| **Deterministic Arbiter** | Apply coded decision rules and routing logic; it does not rely on a model prompt to enforce those rules. |
+
+The harness owns assembly and delivery of each model-driven role’s instructions, tools, and context. **Shared constraints belong in a controlled common layer; task-specific directions belong with each role.** Authorization, code validity, and other safety-critical checks must still be enforced by trusted application logic.
 
 ## Important distinction: prompt guidance is not enforcement
 

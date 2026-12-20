@@ -14,6 +14,12 @@ A collection of GenAI questions and answers, organized by topic.
 | What do common **AI evaluation** terms mean, and how are they used? | [Read the answer](Questions/AIEvaluationTerminologies.md) |
 | Why might an **AI agent cost more after midnight**, and can **prompt caching** explain it? | [Read the answer](Questions/WhyAIAgentCostsMoreAfterMidnight.md) |
 | How do **bi-encoders** and **cross-encoders** differ in retrieval and reranking? | [Read the answer](Questions/BiEncodersVsCrossEncoders.md) |
+| Why did a support bot invent a refund policy, and how can it be fixed? | [Read the answer](Questions/WhyDidTheBotInventARefundPolicy.md) |
+| How do you debug a RAG bot that confidently answers from the wrong document? | [Read the answer](Questions/DebuggingConfidentWrongDocRAG.md) |
+| How should you redesign a support agent that mixes up orders, refunds, and delivery? | [Read the answer](Questions/RedesignMixedSupportAgent.md) |
+| What can a one-line prompt change break, and how should it be tested? | [Read the answer](Questions/PromptChangeRegressionTesting.md) |
+| How can flight, hotel, and budget agents collaborate on a trip plan? | [Read the answer](Questions/CollaborativeTripPlannerAgents.md) |
+| Is 99% accuracy enough to trust a fraud model? | [Read the answer](Questions/Is99PercentFraudAccuracyGood.md) |
 
 ## Contributing
 

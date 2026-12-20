@@ -18,6 +18,7 @@ A collection of GenAI questions and answers, organized by topic.
 |---|---|
 | What are 20 important **AI agent concepts**, and why do they matter? | [Read the answer](Questions/Question20AiAgentsConcepts.md) |
 | How is an **agent** different from a **chain** and a **workflow**? | [Read the answer](Questions/AgentVsChainVsWorkflow.md) |
+| What is the **core agent loop**, and when should an agent stop? | [Read the answer](Questions/CoreAgentLoopAndStopConditions.md) |
 | When should you **not** build an agent? | [Read the answer](Questions/WhenNotToBuildAnAgent.md) |
 | What is the difference between **skills** and **sub-agents**, and when should each be used? | [Read the answer](Questions/SkillsVsSubagents.md) |
 | How should you redesign a support agent that mixes up orders, refunds, and delivery? | [Read the answer](Questions/RedesignMixedSupportAgent.md) |

@@ -46,14 +46,20 @@ The exact boundary varies by system, but **execution authority and safety-critic
 
 ## Quick comparison
 
-| Concern | Model | Harness |
+| Responsibility | Model | Harness |
 |---|---|---|
-| Interpret ambiguous natural language | Proposes an interpretation | Supplies relevant context; asks the user if required details are missing |
-| Decide on a next step | Recommends a response or tool call | Checks the request and controls whether it proceeds |
-| Execute a tool | Emits a structured request | Validates, authorizes, and executes the tool |
-| Remember task state | Uses the context it receives | Stores, scopes, updates, and retrieves durable state |
-| Know an action succeeded | Interprets the returned observation | Checks the authoritative system state when needed |
-| Enforce permissions and limits | Can be instructed about them | Enforces them regardless of model output |
+| Understand a question | Interprets intent and ambiguity | Supplies context; asks for clarification when needed |
+| Reason and propose a plan | Yes | No; may constrain or validate the plan |
+| Generate a response | Drafts the response | Delivers it and may apply formatting or policy checks |
+| Decide which tool may help | Proposes a tool call | Validates permissions and arguments, then executes or rejects it |
+| Construct prompts | Consumes the prompt | Builds and owns the prompt and context assembly |
+| Retrieve context | Interprets retrieved content | Orchestrates retrieval and supplies the results |
+| Maintain persistent state | No guarantee; uses the state it is given | Stores, scopes, updates, and retrieves state |
+| Enforce permissions | Cannot be trusted to enforce them alone | Owns authorization and policy enforcement |
+| Retry failed operations | No guarantee; may suggest another attempt | Applies bounded retry and recovery rules |
+| Checkpoint execution | No | Saves progress and manages resumable execution |
+| Trace execution | No reliable guarantee | Records tool calls, observations, and outcomes |
+| Evaluate output quality | Can critique or self-check its output | Runs evaluation, validation, and monitoring frameworks |
 
 ## A useful design rule
 

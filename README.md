@@ -40,6 +40,7 @@ A collection of GenAI questions and answers, organized by topic.
 | What belongs to the **model** versus the **harness** in an agent? | [Read the answer](Questions/ModelVsAgentHarness.md) |
 | Why is **tool calling** not the same as **tool execution**? | [Read the answer](Questions/ToolCallingVsToolExecution.md) |
 | **Prompt ownership:** who controls the instructions given to an agent? | [Read the answer](Questions/PromptOwnershipInAgents.md) |
+| How should an agent use a **prompt registry** for dynamic prompt construction? | [Read the answer](Questions/DynamicPromptConstruction.md) |
 | What are 10 common **software design patterns**, and when should they be used? | [Read the answer](Questions/Question10SoftwareDesignPatterns.md) |
 
 ## Engineering and Operations

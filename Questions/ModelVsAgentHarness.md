@@ -48,18 +48,18 @@ The exact boundary varies by system, but **execution authority and safety-critic
 
 | Responsibility | Model | Harness |
 |---|---|---|
-| Understand a question | Interprets intent and ambiguity | Supplies context; asks for clarification when needed |
-| Reason and propose a plan | Yes | No; may constrain or validate the plan |
-| Generate a response | Drafts the response | Delivers it and may apply formatting or policy checks |
-| Decide which tool may help | Proposes a tool call | Validates permissions and arguments, then executes or rejects it |
-| Construct prompts | Consumes the prompt | Builds and owns the prompt and context assembly |
-| Retrieve context | Interprets retrieved content | Orchestrates retrieval and supplies the results |
-| Maintain persistent state | No guarantee; uses the state it is given | Stores, scopes, updates, and retrieves state |
-| Enforce permissions | Cannot be trusted to enforce them alone | Owns authorization and policy enforcement |
-| Retry failed operations | No guarantee; may suggest another attempt | Applies bounded retry and recovery rules |
-| Checkpoint execution | No | Saves progress and manages resumable execution |
-| Trace execution | No reliable guarantee | Records tool calls, observations, and outcomes |
-| Evaluate output quality | Can critique or self-check its output | Runs evaluation, validation, and monitoring frameworks |
+| Understand a question | Yes | No |
+| Reason and propose a plan | Yes | No |
+| Generate a response | Yes | No |
+| Decide which tool may help | Proposes | Executes and validates |
+| Construct prompts | Consumes | Owns |
+| Retrieve context | Can interpret it | Orchestrates retrieval |
+| Maintain persistent state | No guarantee | Owns |
+| Enforce permissions | Cannot be trusted alone | Owns |
+| Retry failed operations | No guarantee | Owns |
+| Checkpoint execution | No | Owns |
+| Trace execution | No | Owns |
+| Evaluate output quality | Can critique | Runs evaluation framework |
 
 ## A useful design rule
 

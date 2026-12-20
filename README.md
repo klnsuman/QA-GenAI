@@ -17,6 +17,7 @@ A collection of GenAI questions and answers, organized by topic.
 | Question | Answer |
 |---|---|
 | What are 20 important **AI agent concepts**, and why do they matter? | [Read the answer](Questions/Question20AiAgentsConcepts.md) |
+| How is an **agent** different from a **chain** and a **workflow**? | [Read the answer](Questions/AgentVsChainVsWorkflow.md) |
 | What is the difference between **skills** and **sub-agents**, and when should each be used? | [Read the answer](Questions/SkillsVsSubagents.md) |
 | How should you redesign a support agent that mixes up orders, refunds, and delivery? | [Read the answer](Questions/RedesignMixedSupportAgent.md) |
 | How can flight, hotel, and budget agents collaborate on a trip plan? | [Read the answer](Questions/CollaborativeTripPlannerAgents.md) |
